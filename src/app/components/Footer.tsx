@@ -82,6 +82,14 @@ export default function Footer() {
               </a>
             </>
           )}
+          <a
+            href="https://www.google.com/preferences/source?q=courses.ivana.academy"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-primary inline-flex min-h-11 items-center"
+          >
+            {language === "es" ? "Agregarnos como fuente preferida en Google" : "Adicione-nos como fonte preferencial no Google"}
+          </a>
           <button type="button" onClick={openCookiePreferences} className="underline hover:text-primary cursor-pointer inline-flex min-h-11 items-center">
             {language === "es" ? "Preferencias de cookies" : "Preferências de cookies"}
           </button>

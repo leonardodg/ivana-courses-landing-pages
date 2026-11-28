@@ -10,7 +10,14 @@ export interface ConsentState {
   ts: string;           // quando a escolha foi feita (prova do consentimento)
 }
 
-export const CONSENT_VERSION = 1;
+// ID do projeto no Microsoft Clarity (mapa de calor; público, não é segredo). VITE_CLARITY_ID sobrescreve o padrão;
+// VITE_CLARITY_ID=off desliga o Clarity por completo.
+const DEFAULT_CLARITY_ID = 'zks5dfvczh';
+const envClarityId = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim();
+export const CLARITY_ID: string = envClarityId === 'off' ? '' : envClarityId || DEFAULT_CLARITY_ID;
+
+// Ao ligar o Clarity a versão sobe, para o aviso pedir o aceite de novo com o texto atualizado.
+export const CONSENT_VERSION = CLARITY_ID ? 2 : 1;
 const KEY = 'ivana-consent';
 export const CONSENT_EVENT = 'ivana:consent';
 export const OPEN_PREFS_EVENT = 'ivana:open-cookie-prefs';
@@ -22,7 +29,7 @@ const envGaId = (import.meta.env.VITE_GA_ID as string | undefined)?.trim();
 export const GA_ID: string = envGaId === 'off' ? '' : envGaId || DEFAULT_GA_ID;
 
 /** Só há o que consentir se algum rastreador estiver configurado. */
-export const hasTrackers = (): boolean => GA_ID.length > 0;
+export const hasTrackers = (): boolean => GA_ID.length > 0 || CLARITY_ID.length > 0;
 
 // Cópia em memória: vale quando o navegador bloqueia o localStorage (só nesta visita).
 let memoryConsent: ConsentState | null = null;
@@ -62,6 +69,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: GtagFn;
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
 
@@ -116,7 +124,53 @@ function clearGACookies() {
   });
 }
 
+// ─── Microsoft Clarity (mapa de calor e gravações; só com o aceite de "Estatísticas") ──────
+
+let clarityLoaded = false;
+
+function loadClarity() {
+  if (clarityLoaded || !CLARITY_ID) return;
+  clarityLoaded = true;
+  // Snippet oficial do Clarity, sem alterar o comportamento.
+  window.clarity =
+    window.clarity ||
+    function (...args: unknown[]) {
+      (window.clarity!.q = window.clarity!.q || []).push(args);
+    };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_ID)}`;
+  document.head.appendChild(s);
+  // Consent Mode v2 do Clarity: só estatística; publicidade sempre negada.
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+}
+
+function clearClarityCookies() {
+  const host = location.hostname;
+  document.cookie.split(';').forEach((c) => {
+    const name = c.split('=')[0].trim();
+    if (name === '_clck' || name === '_clsk' || name === 'CLID' || name === 'MUID') {
+      for (const domain of [host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`]) {
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}`;
+      }
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    }
+  });
+}
+
+function applyClarity(state: ConsentState | null) {
+  if (!CLARITY_ID) return;
+  if (state?.analytics) {
+    if (clarityLoaded) window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    else loadClarity();
+  } else if (clarityLoaded) {
+    window.clarity?.('consent', false); // encerra a sessão e apaga os cookies do Clarity
+    clearClarityCookies();
+  }
+}
+
 export function applyConsent(state: ConsentState | null) {
+  applyClarity(state);
   if (!GA_ID) return;
   if (state?.analytics) {
     (window as unknown as Record<string, unknown>)[gaDisableKey()] = false;
