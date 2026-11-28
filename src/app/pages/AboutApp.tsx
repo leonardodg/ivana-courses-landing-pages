@@ -26,6 +26,13 @@ const T = {
     bioK: 'A professora',
     bioT: 'Ivana Lerea',
     bioAlt: 'Ivana Lerea, fundadora da Ivana Academy',
+    storyK: 'A história',
+    storyT: 'Do turismo ao ensino do artesanato',
+    story: [
+      'Ivana Lerea faz artesanato a vida toda, mas esse não era o seu trabalho: ela trabalhava com hotelaria e turismo.',
+      'Na pandemia, quando tudo fechou, ficou só com o artesanato e, aos poucos, começou a ensinar. Conheceu muitas mulheres que precisavam de uma renda extra e queriam aprender algum tipo de artesanato.',
+      'Decidiu deixar a hotelaria e passou a se dedicar 100% às aulas. Hoje mora no Brasil, tem mais de seis anos de ensino e vê, em suas palavras, tantas vidas mudadas e atravessadas pelo artesanato.',
+    ],
     factsT: 'Em poucas linhas',
     facts: [
       { title: 'Mais de 6 anos ensinando', text: 'Workshops e imersões presenciais em Florianópolis (sede), Balneário Camboriú, Rio de Janeiro, Curitiba e cidades da Argentina.' },
@@ -69,6 +76,13 @@ const T = {
     bioK: 'La profesora',
     bioT: 'Ivana Lerea',
     bioAlt: 'Ivana Lerea, fundadora de Ivana Academy',
+    storyK: 'La historia',
+    storyT: 'Del turismo a la enseñanza de las artesanías',
+    story: [
+      'Ivana Lerea hace artesanías desde siempre, pero ese no era su trabajo: trabajaba en hotelería y turismo.',
+      'En la pandemia, cuando todo cerró, se quedó solo con las artesanías y, de a poco, empezó a enseñar. Conoció a muchas mujeres que necesitaban un ingreso extra y querían aprender algún tipo de artesanía.',
+      'Decidió dejar la hotelería y se dedicó 100% a sus clases. Hoy vive en Brasil, tiene más de seis años de enseñanza y ve, en sus palabras, tantas vidas cambiadas y atravesadas por las artesanías.',
+    ],
     factsT: 'En pocas líneas',
     facts: [
       { title: 'Más de 6 años enseñando', text: 'Workshops e inmersiones presenciales en Florianópolis (sede), Balneário Camboriú, Río de Janeiro, Curitiba y ciudades de Argentina.' },
@@ -133,12 +147,19 @@ export default function AboutApp({ language = 'pt' }: { language?: Language }) {
           />
         </Section>
 
-        <Section bg="white" border="y" width="mid">
+        <Section bg="white" border="y" width="narrow">
+          <SectionHeader kicker={t.storyK} title={t.storyT} />
+          <div className="space-y-4 text-sm md:text-base text-on-surface-variant leading-relaxed">
+            {t.story.map((para) => <p key={para}>{para}</p>)}
+          </div>
+        </Section>
+
+        <Section width="mid">
           <SectionHeader title={t.factsT} />
           <InfoBlocks items={factItems} layout="side" columns={2} />
         </Section>
 
-        <Section id="dados" width="narrow">
+        <Section id="dados" bg="white" border="y" width="narrow">
           <SectionHeader kicker={t.dataK} title={t.dataT} />
           <dl className="bg-white border border-muted rounded-2xl divide-y divide-muted text-sm">
             {t.data.map(([k, v]) => (
@@ -155,7 +176,7 @@ export default function AboutApp({ language = 'pt' }: { language?: Language }) {
           </ul>
         </Section>
 
-        <ContactCta tone="white" title={t.ctaT} text={t.ctaText} action={{ label: t.cta, href: whatsappHref(wa, t.ctaMsg) }} />
+        <ContactCta tone="cream" title={t.ctaT} text={t.ctaText} action={{ label: t.cta, href: whatsappHref(wa, t.ctaMsg) }} />
       </main>
       <Footer />
     </div>
