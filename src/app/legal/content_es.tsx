@@ -43,7 +43,7 @@ export const privacidadEs: LegalDoc = {
               <><strong>Registros de acceso:</strong> como en cualquier sitio, los servidores registran la IP, la fecha y la hora de cada acceso. Los guardamos por el plazo mínimo que exige la ley brasileña (6 meses) y solo los usamos para seguridad y para cumplir órdenes judiciales.</>,
               <><strong>Contenido gratuito:</strong> el e-mail que dejás para habilitar video clases y apostillas gratuitas. Lo usamos para habilitar el acceso y, si lo aceptaste, enviarte novedades de los cursos. Los videos se muestran con el reproductor de YouTube (modo de privacidad ampliada), que solo se carga después de habilitar el acceso. Base legal: consentimiento.</>,
               <><strong>Seguridad del sitio:</strong> limitamos la cantidad de envíos de formulario por minuto y usamos un campo invisible contra robots. No te identifican.</>,
-              <><strong>Estadísticas de visita (solo si aceptás):</strong> páginas vistas, tipo de dispositivo y origen aproximado, de forma agregada, mediante Google Analytics 4.</>,
+              <><strong>Estadísticas de visita (solo si aceptás):</strong> páginas vistas, tipo de dispositivo y origen aproximado, de forma agregada, mediante Google Analytics 4 y, si está activado, Microsoft Clarity, que muestra dónde hacen clic y hasta dónde se desplazan las personas (mapa de calor y grabaciones de sesión, con los campos de formularios ocultos).</>,
             ]}
           />
           <p>No pedimos datos sensibles (salud, religión, origen étnico, etc.) ni recopilamos datos de menores de 18 años; si llegara a ocurrir por error, los eliminamos apenas nos enteremos.</p>
@@ -108,7 +108,7 @@ export const privacidadEs: LegalDoc = {
           <Ul
             items={[
               <><strong>Esenciales (siempre activos):</strong> guardan tu elección de cookies (<code>ivana-consent</code>) y una copia de la agenda pública de clases (<code>ivana-agenda-v1</code>) para que el sitio cargue más rápido. No te identifican.</>,
-              <><strong>Estadísticas (solo con tu aceptación):</strong> cookies de Google Analytics 4 (<code>_ga</code>, <code>_ga_*</code>), con vigencia de hasta 2 años. Si las rechazás o retirás tu aceptación, no se cargan y se borran las ya creadas.</>,
+              <><strong>Estadísticas (solo con tu aceptación):</strong> cookies de Google Analytics 4 (<code>_ga</code>, <code>_ga_*</code>), con vigencia de hasta 2 años, y de Microsoft Clarity (<code>_clck</code>, <code>_clsk</code>), con vigencia de hasta 1 año. Si las rechazás o retirás tu aceptación, no se cargan y se borran las ya creadas.</>,
               <><strong>Medición de rendimiento (Cloudflare Web Analytics):</strong> Cloudflare, que entrega el sitio, mide el tiempo de carga y las visitas de forma agregada. Según la propia Cloudflare, este servicio no usa cookies ni te identifica individualmente; por eso funciona sin pedir consentimiento. Podés oponerte escribiéndonos al correo de privacidad.</>,
               <><strong>Publicidad:</strong> no usamos cookies de publicidad ni píxeles de redes sociales en este sitio.</>,
             ]}

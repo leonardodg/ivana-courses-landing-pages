@@ -57,7 +57,7 @@ export const privacidade: LegalDoc = {
               <><strong>Registros de acesso:</strong> como qualquer site, os servidores registram IP, data e hora de cada acesso. Guardamos esses registros pelo prazo mínimo exigido pelo Marco Civil da Internet (6 meses, art. 15 da Lei nº 12.965/2014) e só os usamos para segurança e para cumprir ordem judicial.</>,
               <><strong>Conteúdo gratuito:</strong> o e-mail que você informa para liberar vídeo aulas e apostilas gratuitas. Usamos para liberar o acesso e, se você concordou, enviar novidades dos cursos. Os vídeos são exibidos pelo player do YouTube (modo de privacidade ampliada), que só é carregado depois que você libera o acesso. Base legal: consentimento (art. 7º, I).</>,
               <><strong>Segurança do site:</strong> limitamos o número de envios de formulário por minuto e usamos um campo invisível contra robôs. Base legal: legítimo interesse (art. 7º, IX), sem identificar você.</>,
-              <><strong>Estatísticas de visita (somente se você aceitar):</strong> páginas visitadas, tipo de dispositivo e origem aproximada, de forma agregada, pelo Google Analytics 4. Base legal: consentimento.</>,
+              <><strong>Estatísticas de visita (somente se você aceitar):</strong> páginas visitadas, tipo de dispositivo e origem aproximada, de forma agregada, pelo Google Analytics 4 e, se ativado, pelo Microsoft Clarity, que mostra onde as pessoas clicam e até onde rolam a página (mapa de calor e gravações de sessão, com os campos de formulário ocultos). Base legal: consentimento.</>,
             ]}
           />
           <p>Não pedimos dados sensíveis (saúde, religião, origem racial etc.) e não coletamos dados de menores de 18 anos; se isso ocorrer por engano, apagaremos assim que soubermos.</p>
@@ -115,7 +115,7 @@ export const privacidade: LegalDoc = {
           <Ul
             items={[
               <><strong>Essenciais (sempre ativos):</strong> guardam a sua escolha de cookies (<code>ivana-consent</code>) e uma cópia da agenda pública de turmas (<code>ivana-agenda-v1</code>) para o site carregar mais rápido. Não identificam você.</>,
-              <><strong>Estatísticas (só com o seu aceite):</strong> cookies do Google Analytics 4 (<code>_ga</code>, <code>_ga_*</code>), com validade de até 2 anos. Se você recusar ou retirar o aceite, eles não são carregados e os já criados são apagados.</>,
+              <><strong>Estatísticas (só com o seu aceite):</strong> cookies do Google Analytics 4 (<code>_ga</code>, <code>_ga_*</code>), com validade de até 2 anos, e do Microsoft Clarity (<code>_clck</code>, <code>_clsk</code>), com validade de até 1 ano. Se você recusar ou retirar o aceite, eles não são carregados e os já criados são apagados.</>,
               <><strong>Medição de desempenho (Cloudflare Web Analytics):</strong> a Cloudflare, que entrega o site, mede o tempo de carregamento e as visitas de forma agregada. Segundo a própria Cloudflare, esse serviço não usa cookies nem identifica você individualmente; por isso funciona sem pedir consentimento. Você pode se opor pelo e-mail de privacidade.</>,
               <><strong>Publicidade:</strong> não usamos cookies de publicidade nem pixels de redes sociais neste site.</>,
             ]}
