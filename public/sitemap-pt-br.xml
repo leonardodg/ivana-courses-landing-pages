@@ -165,4 +165,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://courses.ivana.academy/pt-br/lgpd/"/>
   </url>
 
+  <url>
+    <loc>https://courses.ivana.academy/pt-br/sobre/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <image:image>
+      <image:loc>https://courses.ivana.academy/images/og/br-padrao-v2.jpg</image:loc>
+      <image:title>Sobre a Ivana Academy e Ivana Lerea | Ivana Academy</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://courses.ivana.academy/pt-br/sobre/"/>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://courses.ivana.academy/es-ar/sobre-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://courses.ivana.academy/pt-br/sobre/"/>
+  </url>
+
 </urlset>
