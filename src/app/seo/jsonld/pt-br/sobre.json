@@ -1,0 +1,95 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://courses.ivana.academy/#organization",
+      "name": "Ivana Academy",
+      "legalName": "Ivana Lerea LTDA",
+      "url": "https://ivana.academy",
+      "logo": "https://courses.ivana.academy/images/logo.svg",
+      "sameAs": [
+        "https://wa.me/5548991671659",
+        "https://wa.me/5493757201014",
+        "https://www.instagram.com/ivana.lerea.br/",
+        "https://www.youtube.com/@ivanalerea719",
+        "https://www.tiktok.com/@ivanalerea"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+55 48 99167-1659",
+          "email": "contato@ivana.academy",
+          "areaServed": [
+            "BR",
+            "AR"
+          ],
+          "contactType": "customer support"
+        }
+      ],
+      "founder": {
+        "@id": "https://courses.ivana.academy/#ivana-lerea"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua João Patrício, 109",
+        "addressLocality": "Florianópolis",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "alternateName": [
+        "Ivana Lerea LTDA"
+      ],
+      "taxID": "63.991.300/0001-08"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://courses.ivana.academy/#website",
+      "url": "https://courses.ivana.academy/",
+      "name": "Ivana Academy",
+      "publisher": {
+        "@id": "https://courses.ivana.academy/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://courses.ivana.academy/#ivana-lerea",
+      "name": "Ivana Lerea",
+      "jobTitle": "Fundadora e professora de artesanato (velas, saboaria, aromas e resinas)",
+      "worksFor": {
+        "@id": "https://courses.ivana.academy/#organization"
+      },
+      "url": "https://courses.ivana.academy/pt-br/sobre/",
+      "image": "https://courses.ivana.academy/images/portfolio/ivana-servindo-cera.webp",
+      "knowsLanguage": [
+        "pt-BR",
+        "es-AR"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/ivana.lerea.br/",
+        "https://www.youtube.com/@ivanalerea719",
+        "https://www.tiktok.com/@ivanalerea"
+      ]
+    },
+    {
+      "@type": [
+        "WebPage",
+        "AboutPage"
+      ],
+      "@id": "https://courses.ivana.academy/pt-br/sobre/#webpage",
+      "url": "https://courses.ivana.academy/pt-br/sobre/",
+      "name": "Sobre a Ivana Academy e Ivana Lerea",
+      "description": "Conheça a Ivana Academy, escola de artesanato de Ivana Lerea: quem somos, os sites oficiais, a biografia da professora e os contatos.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://courses.ivana.academy/#website"
+      },
+      "about": {
+        "@id": "https://courses.ivana.academy/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://courses.ivana.academy/#ivana-lerea"
+      }
+    }
+  ]
+}

@@ -94,6 +94,7 @@ export const lang_pairs: [string, string][] = [
   ['/pt-br/termos/', '/es-ar/terminos/'],
   ['/pt-br/reembolso/', '/es-ar/reembolso/'],
   ['/pt-br/lgpd/', '/es-ar/derechos/'],
+  ['/pt-br/sobre/', '/es-ar/sobre-nosotros/'],
 ];
 
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);

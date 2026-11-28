@@ -31,6 +31,7 @@ vira `https://courses.ivana.academy/pt-br/cursos/velas/`. Uma página nova é um
 | `/pt-br/conteudo-gratuito/` | Conteúdo gratuito (vídeo aulas e apostilas, liberados por e-mail). Mesmo componente da versão AR (`pages/FreeContentApp`, `country="BR"`; itens em `data/free_content.ts`) |
 | `/pt-br/links/` | Links da bio do Instagram |
 | `/pt-br/privacidade/` · `/termos/` · `/reembolso/` · `/lgpd/` | Páginas legais |
+| `/pt-br/sobre/` | Sobre a Ivana Academy: identidade da marca, os 4 domínios, biografia da Ivana Lerea e dados de contato (`pages/AboutApp`; dados em `legal/company.ts`). Par: `/es-ar/sobre-nosotros/` |
 
 ### Argentina (`/es-ar/`)
 | URL | Página |
