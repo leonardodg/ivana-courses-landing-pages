@@ -79,7 +79,7 @@ jobs:
           format: table
 
       - name: SBOM (SPDX) da imagem
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: courses-landing-pages:scan
           format: spdx-json
